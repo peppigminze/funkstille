@@ -901,6 +901,12 @@ $('.js-reset').addEventListener('click', (e) => {
 // ------------------------------------------------------------------
 // Oszilloskop auf dem Startbildschirm (rein dekorativ)
 // ------------------------------------------------------------------
+/** Farbe aus den CSS-Variablen (z. B. --accent-rgb) mit Deckkraft */
+function themeRgba(name, a) {
+  const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim().split(/\s+/).join(',');
+  return `rgba(${v || '255,178,56'},${a})`;
+}
+
 const scope = (() => {
   const cv = $('#scope');
   const c = cv.getContext('2d');
@@ -927,9 +933,9 @@ const scope = (() => {
         if (x === 0) c.moveTo(x, y);
         else c.lineTo(x, y);
       }
-      c.strokeStyle = layer ? 'rgba(60,215,255,0.25)' : 'rgba(61,255,181,0.55)';
+      c.strokeStyle = layer ? themeRgba('--info-rgb', 0.3) : themeRgba('--accent-rgb', 0.6);
       c.lineWidth = layer ? 1 : 1.5;
-      c.shadowColor = '#3dffb5';
+      c.shadowColor = themeRgba('--accent-rgb', 1);
       c.shadowBlur = layer ? 0 : 8;
       c.stroke();
     }

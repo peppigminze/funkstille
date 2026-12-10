@@ -2,22 +2,35 @@
 // Zeichnet nur, wenn sich etwas ändert oder eine Animation läuft (schont den Akku).
 import { UNKNOWN, FILLED, EMPTY } from './solver.js';
 
-const C = {
-  cell: 'rgba(14, 24, 26, 0.78)',
-  stripe: 'rgba(61, 255, 181, 0.035)',
-  hover: 'rgba(61, 255, 181, 0.075)',
-  line: 'rgba(61, 255, 181, 0.11)',
-  line5: 'rgba(61, 255, 181, 0.34)',
-  border: 'rgba(61, 255, 181, 0.5)',
-  mint: '#3dffb5',
-  mintDeep: '#00f5a0',
-  cross: '#56695f',
-  clue: '#8aa39a',
-  clueHot: '#e4f5ee',
-  clueDone: 'rgba(86, 105, 95, 0.55)',
-  cyan: '#3cd7ff',
-  danger: '#ff6b8b',
-};
+// Farben kommen aus den CSS-Variablen (css/base.css): eine Quelle für Seite und Canvas
+function readTheme() {
+  const cs = getComputedStyle(document.documentElement);
+  const v = (name, fallback) => cs.getPropertyValue(name).trim() || fallback;
+  return {
+    accent: v('--accent', '#ffb238'),
+    accent2: v('--accent-2', '#ff8a1f'),
+    info: v('--info', '#5ad6c4'),
+    danger: v('--danger', '#ff5f57'),
+    text: v('--text', '#f6e9d3'),
+    muted: v('--text-muted', '#b6a083'),
+    faint: v('--text-faint', '#7a6750'),
+    surface: v('--surface-rgb', '28 20 12'),
+  };
+}
+
+/** Hex-Farbe (#rrggbb) oder „r g b“ mit Deckkraft als rgba()-Text */
+function rgba(c, a) {
+  let r;
+  let g;
+  let b;
+  if (c.startsWith('#')) {
+    const n = parseInt(c.slice(1), 16);
+    r = (n >> 16) & 255;
+    g = (n >> 8) & 255;
+    b = n & 255;
+  } else [r, g, b] = c.split(/[\s,]+/).map(Number);
+  return `rgba(${r},${g},${b},${a})`;
+}
 
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
@@ -49,6 +62,7 @@ export class Board {
     this.focusLine = null; // {axis,index} – Hervorhebung im Tutorial
     this.win = null; // {t0}
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.T = readTheme();
     this.layout = null;
     this.dpr = 1;
     this._raf = 0;
@@ -303,6 +317,7 @@ export class Board {
     const L = this.layout;
     if (!L || !this.p) return false;
     const c = this.ctx;
+    const T = this.T;
     const { w, h, rows, cols } = this.p;
     const { u, ox, oy, font } = L;
     const gw = u * w;
@@ -326,17 +341,17 @@ export class Board {
     if (chrome > 0.01) {
       c.globalAlpha = chrome;
       // Streifen hinter den Hinweisen (jede zweite Linie) – erleichtert das Zuordnen
-      c.fillStyle = C.stripe;
+      c.fillStyle = rgba(T.accent, 0.035);
       for (let y = 0; y < h; y += 2) c.fillRect(ox - L.clueW, oy + y * u, L.clueW, u);
       for (let x = 0; x < w; x += 2) c.fillRect(ox + x * u, oy - L.clueH, u, L.clueH);
 
       // Zellhintergrund
-      c.fillStyle = C.cell;
+      c.fillStyle = rgba(T.surface, 0.82);
       c.fillRect(ox, oy, gw, gh);
 
       // Fadenkreuz unter Maus/Cursor
       if (fx >= 0 && fy >= 0) {
-        c.fillStyle = C.hover;
+        c.fillStyle = rgba(T.accent, 0.075);
         c.fillRect(ox - L.clueW, oy + fy * u, L.clueW + gw, u);
         c.fillRect(ox + fx * u, oy - L.clueH, u, L.clueH + gh);
       }
@@ -346,10 +361,10 @@ export class Board {
       if (band) {
         const pulse = this.reduced ? 0.6 : 0.45 + 0.25 * Math.sin(now / 260);
         if (!this.reduced) animating = true;
-        c.fillStyle = `rgba(60, 215, 255, ${0.1 + pulse * 0.12})`;
+        c.fillStyle = rgba(T.info, 0.1 + pulse * 0.12);
         if (band.axis === 'row') c.fillRect(ox - L.clueW, oy + band.index * u, L.clueW + gw, u);
         else c.fillRect(ox + band.index * u, oy - L.clueH, u, L.clueH + gh);
-        c.strokeStyle = `rgba(60, 215, 255, ${0.4 + pulse * 0.5})`;
+        c.strokeStyle = rgba(T.info, 0.4 + pulse * 0.5);
         c.lineWidth = 2;
         if (band.axis === 'row') c.strokeRect(ox + 1, oy + band.index * u + 1, gw - 2, u - 2);
         else c.strokeRect(ox + band.index * u + 1, oy + 1, u - 2, gh - 2);
@@ -359,7 +374,7 @@ export class Board {
       this.flashes = this.flashes.filter((f) => now - f.t0 < 520);
       for (const f of this.flashes) {
         const t = (now - f.t0) / 520;
-        c.fillStyle = `rgba(61, 255, 181, ${0.22 * (1 - t)})`;
+        c.fillStyle = rgba(T.accent, 0.22 * (1 - t));
         if (f.axis === 'row') c.fillRect(ox, oy + f.index * u, gw, u);
         else c.fillRect(ox + f.index * u, oy, u, gh);
         animating = true;
@@ -383,20 +398,20 @@ export class Board {
             glow = d < 0 ? Math.max(0, 1 + d / 3) : 0; // Leuchtspur direkt hinter der Scan-Linie
           }
           const g = c.createLinearGradient(px, py, px, py + u);
-          g.addColorStop(0, glow > 0 ? mix('#ffffff', C.mint, 1 - glow * 0.7) : C.mint);
-          g.addColorStop(1, C.mintDeep);
+          g.addColorStop(0, glow > 0 ? mix('#ffffff', T.accent, 1 - glow * 0.7) : T.accent);
+          g.addColorStop(1, T.accent2);
           c.fillStyle = g;
           const ins = this.win ? Math.round(pad * (1 - easeOut(win))) : pad;
           roundRect(c, px + ins, py + ins, u - ins * 2, u - ins * 2, Math.max(1.5, u * 0.12));
           c.fill();
           if (!this.win && u >= 18) {
             // feine Kante oben für etwas Tiefe
-            c.fillStyle = 'rgba(255,255,255,0.22)';
+            c.fillStyle = 'rgba(255,255,255,0.28)';
             c.fillRect(px + pad + 2, py + pad + 1, u - pad * 2 - 4, 1);
           }
         } else if (v === EMPTY && chrome > 0.01) {
           c.globalAlpha = chrome;
-          c.strokeStyle = C.cross;
+          c.strokeStyle = T.faint;
           c.lineWidth = Math.max(1.2, u * 0.07);
           c.lineCap = 'round';
           const m = u * 0.32;
@@ -418,13 +433,13 @@ export class Board {
         if (this.state[i] !== UNKNOWN) continue;
         const px = ox + (i % w) * u;
         const py = oy + Math.floor(i / w) * u;
-        c.strokeStyle = `rgba(60, 215, 255, ${0.5 + 0.5 * pulse})`;
+        c.strokeStyle = rgba(T.info, 0.5 + 0.5 * pulse);
         c.lineWidth = 2;
         if (v === FILLED) {
           c.setLineDash([3, 3]);
           c.strokeRect(px + pad + 1, py + pad + 1, u - pad * 2 - 2, u - pad * 2 - 2);
           c.setLineDash([]);
-          c.fillStyle = `rgba(60, 215, 255, ${0.12 + 0.12 * pulse})`;
+          c.fillStyle = rgba(T.info, 0.12 + 0.12 * pulse);
           c.fillRect(px + pad + 1, py + pad + 1, u - pad * 2 - 2, u - pad * 2 - 2);
         } else {
           const m = u * 0.34;
@@ -443,8 +458,8 @@ export class Board {
       if (t >= 1) this.errors = null;
       else {
         const a = (1 - t) * (0.6 + 0.4 * Math.sin(now / 90));
-        c.strokeStyle = `rgba(255, 107, 139, ${a})`;
-        c.fillStyle = `rgba(255, 107, 139, ${a * 0.25})`;
+        c.strokeStyle = rgba(T.danger, a);
+        c.fillStyle = rgba(T.danger, a * 0.25);
         c.lineWidth = 2.5;
         for (const i of this.errors.cells) {
           const px = ox + (i % w) * u;
@@ -461,7 +476,7 @@ export class Board {
       // Rasterlinien, jede fünfte kräftiger
       c.lineWidth = 1;
       for (let x = 0; x <= w; x++) {
-        c.strokeStyle = x % 5 === 0 ? C.line5 : C.line;
+        c.strokeStyle = x % 5 === 0 ? rgba(T.accent, 0.34) : rgba(T.accent, 0.11);
         const px = Math.round(ox + x * u) + 0.5;
         c.beginPath();
         c.moveTo(px, oy);
@@ -469,14 +484,14 @@ export class Board {
         c.stroke();
       }
       for (let y = 0; y <= h; y++) {
-        c.strokeStyle = y % 5 === 0 ? C.line5 : C.line;
+        c.strokeStyle = y % 5 === 0 ? rgba(T.accent, 0.34) : rgba(T.accent, 0.11);
         const py = Math.round(oy + y * u) + 0.5;
         c.beginPath();
         c.moveTo(ox, py);
         c.lineTo(ox + gw, py);
         c.stroke();
       }
-      c.strokeStyle = C.border;
+      c.strokeStyle = rgba(T.accent, 0.5);
       c.strokeRect(Math.round(ox) + 0.5, Math.round(oy) + 0.5, Math.round(gw), Math.round(gh));
 
       // Hinweise
@@ -484,7 +499,7 @@ export class Board {
       for (let y = 0; y < h; y++) {
         const clue = rows[y].length ? rows[y] : [0];
         const hot = y === fy || (this.hint?.axis === 'row' && this.hint.index === y);
-        c.fillStyle = this.doneRows[y] ? C.clueDone : hot ? C.clueHot : C.clue;
+        c.fillStyle = this.doneRows[y] ? rgba(T.faint, 0.6) : hot ? T.text : T.muted;
         c.font = `${hot ? 700 : 600} ${font}px 'JetBrains Mono Variable', ui-monospace, monospace`;
         c.textAlign = 'right';
         let xx = ox - u * 0.3;
@@ -497,7 +512,7 @@ export class Board {
       for (let x = 0; x < w; x++) {
         const clue = cols[x].length ? cols[x] : [0];
         const hot = x === fx || (this.hint?.axis === 'col' && this.hint.index === x);
-        c.fillStyle = this.doneCols[x] ? C.clueDone : hot ? C.clueHot : C.clue;
+        c.fillStyle = this.doneCols[x] ? rgba(T.faint, 0.6) : hot ? T.text : T.muted;
         c.font = `${hot ? 700 : 600} ${font}px 'JetBrains Mono Variable', ui-monospace, monospace`;
         c.textAlign = 'center';
         let yy = oy - u * 0.34 - (u * 0.64) / 2;
@@ -509,7 +524,7 @@ export class Board {
 
       // Tastatur-Cursor
       if (this.showCursor && !this.win) {
-        c.strokeStyle = C.mint;
+        c.strokeStyle = T.accent;
         c.lineWidth = 2;
         c.strokeRect(ox + cx * u + 1, oy + cy * u + 1, u - 2, u - 2);
       }
@@ -520,11 +535,11 @@ export class Board {
     if (this.win && win < 0.75) {
       const a = 1 - win / 0.75;
       const g = c.createLinearGradient(0, sweepY - u * 1.5, 0, sweepY);
-      g.addColorStop(0, 'rgba(61,255,181,0)');
-      g.addColorStop(1, `rgba(61,255,181,${0.45 * a})`);
+      g.addColorStop(0, rgba(T.accent, 0));
+      g.addColorStop(1, rgba(T.accent, 0.45 * a));
       c.fillStyle = g;
       c.fillRect(ox - 6, sweepY - u * 1.5, gw + 12, u * 1.5);
-      c.fillStyle = `rgba(200,255,235,${0.9 * a})`;
+      c.fillStyle = `rgba(255,240,214,${0.9 * a})`;
       c.fillRect(ox - 6, sweepY - 1, gw + 12, 2);
     }
     return animating;

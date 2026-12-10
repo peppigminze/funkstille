@@ -43,14 +43,14 @@ python3 -m http.server 8080   # dann http://localhost:8080
 - **Spielfeld** (`js/board.js`): Canvas mit Hi-DPI, Fadenkreuz, Linien-Aufblitzen und einer Scan-Animation beim Entschlüsseln. Gezeichnet wird nur, wenn sich etwas ändert.
 - **Ton** (`js/audio.js`, `js/sfx.js`): WebAudio-Synthese ohne Audiodateien. Beim Ziehen spielt jede Zelle einen Ton der Pentatonik, eine Linie klingt dadurch wie eine kleine Melodie.
 - **Speicher:** `localStorage` mit Fallback im Arbeitsspeicher (Präfix `funkstille:`).
-- **Design:** Farben, Schriften (Sora, JetBrains Mono, lokal gebündelt) und Bausteine von [peppigminze.com](https://peppigminze.com).
+- **Design „Röhrenradio“:** Bernstein auf warmem Schwarz wie ein altes Funkgerät, Logo und Überschriften in JetBrains Mono, Fliesstext in Sora (beide lokal gebündelt). Alle Farben stehen als CSS-Variablen in `css/base.css`; das Spielfeld liest sie von dort.
 - Barrierefreiheit: volle Tastaturbedienung, Fokusfalle in Dialogen, `prefers-reduced-motion` wird respektiert.
 
 ## Struktur
 
 ```
 index.html          Bildschirme, Dialoge, Icon-Sprite
-css/base.css        Design-Tokens und Bausteine der Hub-Seite
+css/base.css        Farbpalette (CSS-Variablen), Schriften, Bausteine
 css/style.css       Spiel-Layout
 js/main.js          App-Steuerung: Bildschirme, Spielrunde, Speichern, Tutorial
 js/board.js         Canvas-Spielfeld und Eingabe

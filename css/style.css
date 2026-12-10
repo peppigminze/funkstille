@@ -56,7 +56,7 @@
   letter-spacing: -0.02em;
 }
 .lead {
-  color: var(--ink-muted);
+  color: var(--text-muted);
   max-width: 60ch;
   margin: 6px 0 22px;
   font-size: 0.98rem;
@@ -64,7 +64,7 @@
 .linkish {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--mint);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -91,15 +91,15 @@
   margin-left: -0.04em;
 }
 .logo span {
-  color: var(--mint);
-  text-shadow: 0 0 28px rgba(61, 255, 181, 0.45);
+  color: var(--accent);
+  text-shadow: 0 0 28px rgb(var(--accent-rgb) / 0.45);
 }
 .tagline {
   position: relative;
   z-index: 1;
   max-width: 34ch;
   margin: 14px 0 0;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
 }
 .scope {
@@ -158,7 +158,7 @@
   width: 88px;
   height: 88px;
   border-radius: 12px;
-  background: rgba(8, 13, 15, 0.8);
+  background: rgb(var(--surface-rgb) / 0.8);
   border: 1px solid var(--line);
 }
 .daily .btn {
@@ -183,7 +183,7 @@
 }
 .menu-item:hover {
   border-color: var(--line-strong);
-  background: var(--glass-hi);
+  background: var(--surface-hi);
 }
 .menu-item:active {
   transform: scale(0.985);
@@ -194,7 +194,7 @@
 .menu-k {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--mint);
+  color: var(--accent);
   opacity: 0.8;
 }
 .menu-t {
@@ -208,19 +208,19 @@
   letter-spacing: -0.01em;
 }
 .menu-t small {
-  color: var(--ink-muted);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 .menu-arrow {
-  color: var(--mint);
+  color: var(--accent);
   transition: transform 0.3s var(--ease-out);
 }
 .menu-item:hover .menu-arrow {
   transform: translateX(4px);
 }
 .menu-item.is-hot {
-  border-color: rgba(61, 255, 181, 0.45);
-  box-shadow: 0 0 0 1px rgba(61, 255, 181, 0.25), 0 0 30px -12px var(--mint);
+  border-color: rgb(var(--accent-rgb) / 0.45);
+  box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / 0.25), 0 0 30px -12px var(--accent);
 }
 
 .signal {
@@ -240,15 +240,15 @@
   display: block;
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--mint-dim), var(--mint), var(--cyan));
-  box-shadow: 0 0 12px var(--mint);
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent), var(--info));
+  box-shadow: 0 0 12px var(--accent);
   transition: width 0.8s var(--ease-out);
 }
 .foot {
   margin-top: auto;
   padding-top: 34px;
   text-align: center;
-  color: var(--ink-faint);
+  color: var(--text-faint);
 }
 
 /* ---------- Archiv ---------- */
@@ -273,7 +273,7 @@
   font-family: var(--font-mono);
   font-weight: 500;
   font-size: 12px;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   margin-left: 8px;
 }
 .tiles {
@@ -289,12 +289,12 @@
   padding: 12px 8px 10px;
   border-radius: 14px;
   border: 1px solid var(--line);
-  background: rgba(10, 18, 20, 0.55);
+  background: rgb(var(--surface-rgb) / 0.55);
   transition: border-color 0.2s, transform 0.25s var(--ease-out), background 0.2s;
 }
 .tile:hover {
   border-color: var(--line-strong);
-  background: var(--glass-hi);
+  background: var(--surface-hi);
   transform: translateY(-2px);
 }
 .tile canvas {
@@ -310,13 +310,13 @@
 .tile-meta {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   display: flex;
   align-items: center;
   gap: 6px;
 }
 .tile.is-solved .tile-name {
-  color: var(--mint);
+  color: var(--accent);
 }
 .mini-stars {
   display: inline-flex;
@@ -328,7 +328,7 @@
   color: rgba(255, 255, 255, 0.14);
 }
 .mini-stars svg.on {
-  color: var(--amber);
+  color: var(--gold);
 }
 
 /* ---------- Rauschen ---------- */
@@ -358,14 +358,14 @@
   font-family: var(--font-mono);
   font-size: 2rem;
   font-weight: 700;
-  color: var(--mint);
+  color: var(--accent);
   letter-spacing: -0.04em;
 }
 .size-card .row {
   display: flex;
   justify-content: space-between;
   font-size: 0.9rem;
-  color: var(--ink-muted);
+  color: var(--text-muted);
 }
 .size-card .go {
   margin-top: 6px;
@@ -373,7 +373,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--mint);
+  color: var(--accent);
 }
 
 /* ---------- Spiel ---------- */
@@ -412,7 +412,7 @@
 .timer {
   font-size: 14px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--text);
   min-width: 46px;
   text-align: right;
 }
@@ -447,7 +447,7 @@
   padding: 4px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(10, 18, 20, 0.7);
+  background: rgb(var(--surface-rgb) / 0.7);
 }
 .seg-btn {
   display: inline-flex;
@@ -458,7 +458,7 @@
   border-radius: 999px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   transition: background 0.25s, color 0.25s, box-shadow 0.25s;
 }
 .seg-btn svg {
@@ -466,17 +466,17 @@
   height: 18px;
 }
 .seg-btn[aria-pressed='true'] {
-  background: var(--mint);
-  color: #02150d;
-  box-shadow: 0 0 18px -4px var(--mint);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 0 18px -4px var(--accent);
 }
 .seg.is-pulse {
   animation: seg-pulse 1.2s ease-in-out infinite;
 }
 @keyframes seg-pulse {
   50% {
-    box-shadow: 0 0 0 4px rgba(60, 215, 255, 0.35);
-    border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgb(var(--info-rgb) / 0.35);
+    border-color: var(--info);
   }
 }
 .icon-btn.tb {
@@ -492,8 +492,8 @@
   height: 18px;
   padding: 0 5px;
   border-radius: 999px;
-  background: var(--cyan);
-  color: #021218;
+  background: var(--info);
+  color: var(--on-info);
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 700;
@@ -510,8 +510,8 @@
   border-radius: 14px;
   padding: 10px 14px 12px;
   margin-top: 4px;
-  border-color: rgba(60, 215, 255, 0.35);
-  --c: rgba(60, 215, 255, 0.6);
+  border-color: rgb(var(--info-rgb) / 0.35);
+  --c: rgb(var(--info-rgb) / 0.6);
 }
 .coach[hidden] {
   display: none;
@@ -523,7 +523,7 @@
   gap: 10px;
 }
 .coach-head .label {
-  color: var(--cyan);
+  color: var(--info);
 }
 .coach p {
   margin: 4px 0 0;
@@ -539,7 +539,7 @@
   display: grid;
   place-items: center;
   padding: max(16px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom));
-  background: rgba(2, 4, 6, 0.74);
+  background: rgb(var(--bg-rgb) / 0.74);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   overflow-y: auto;
@@ -558,9 +558,9 @@
   width: min(100%, 440px);
   border-radius: 20px;
   padding: 24px 22px 22px;
-  background-color: rgba(10, 17, 19, 0.94);
+  background-color: rgb(var(--surface-rgb) / 0.94);
   border-color: var(--line-strong);
-  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.8), 0 0 60px -30px var(--mint);
+  box-shadow: 0 40px 120px -20px rgba(0, 0, 0, 0.8), 0 0 60px -30px var(--accent);
   animation: panel-in 0.4s var(--ease-out) both;
 }
 .panel.wide {
@@ -610,7 +610,7 @@
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--text-faint);
 }
 .facts dd {
   margin: 2px 0 0;
@@ -618,7 +618,7 @@
   font-weight: 600;
 }
 .facts dd.is-record {
-  color: var(--amber);
+  color: var(--gold);
 }
 
 .win {
@@ -628,7 +628,7 @@
   text-align: left;
 }
 .win-kicker {
-  color: var(--mint);
+  color: var(--accent);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -637,7 +637,7 @@
   width: 168px;
   height: 168px;
   margin: 0 auto 10px;
-  filter: drop-shadow(0 0 18px rgba(61, 255, 181, 0.45));
+  filter: drop-shadow(0 0 18px rgb(var(--accent-rgb) / 0.45));
 }
 .stars {
   display: flex;
@@ -654,7 +654,7 @@
   font-family: var(--font-mono);
   font-size: 10px;
   line-height: 1.25;
-  color: var(--ink-faint);
+  color: var(--text-faint);
 }
 .stars .st svg {
   width: 30px;
@@ -663,11 +663,11 @@
   transition: color 0.3s;
 }
 .stars .st.on {
-  color: var(--ink-muted);
+  color: var(--text-muted);
 }
 .stars .st.on svg {
-  color: var(--amber);
-  filter: drop-shadow(0 0 10px rgba(255, 200, 87, 0.6));
+  color: var(--gold);
+  filter: drop-shadow(0 0 10px rgb(var(--gold-rgb) / 0.6));
   animation: star-pop 0.5s var(--ease-out) both;
 }
 .stars .st.on:nth-child(2) svg {
@@ -688,11 +688,11 @@
 .win-note {
   min-height: 1.4em;
   margin: 14px 0 0;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   font-size: 0.92rem;
 }
 .win-note strong {
-  color: var(--amber);
+  color: var(--gold);
 }
 
 /* Anleitung */
@@ -706,15 +706,15 @@
   font-family: var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--mint);
+  color: var(--accent);
 }
 .help p {
   margin: 0 0 8px;
-  color: var(--ink);
+  color: var(--text);
   font-size: 0.95rem;
 }
 .help p.muted {
-  color: var(--ink-muted);
+  color: var(--text-muted);
 }
 .help-demo {
   display: flex;
@@ -724,7 +724,7 @@
 }
 .hd-clue {
   font-size: 14px;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   min-width: 34px;
   text-align: right;
 }
@@ -737,7 +737,7 @@
   width: 24px;
   height: 24px;
   border-right: 1px solid var(--line);
-  background: rgba(14, 24, 26, 0.8);
+  background: rgb(var(--surface-rgb) / 0.8);
 }
 .hd-row i:last-child {
   border-right: 0;
@@ -747,7 +747,7 @@
   position: absolute;
   inset: 3px;
   border-radius: 3px;
-  background: linear-gradient(var(--mint), var(--mint-deep));
+  background: linear-gradient(var(--accent), var(--accent-2));
 }
 .hd-row i.x::after {
   content: '×';
@@ -755,7 +755,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  color: var(--ink-faint);
+  color: var(--text-faint);
   font-size: 16px;
 }
 .keys {
@@ -774,7 +774,7 @@
   border-bottom: 1px dashed var(--line);
 }
 .keys li span:first-child {
-  color: var(--mint);
+  color: var(--accent);
 }
 .stars-legend {
   display: flex;
@@ -790,7 +790,7 @@
 .stars-legend svg {
   width: 16px;
   height: 16px;
-  color: var(--amber);
+  color: var(--gold);
 }
 
 /* Schalter in den Einstellungen */
@@ -812,7 +812,7 @@
   flex-direction: column;
 }
 .switch small {
-  color: var(--ink-muted);
+  color: var(--text-muted);
   font-size: 0.82rem;
 }
 .switch input {
@@ -839,20 +839,20 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--ink-muted);
+  background: var(--text-muted);
   transition: transform 0.3s var(--ease-out), background 0.25s;
 }
 .switch input:checked + i {
-  background: rgba(61, 255, 181, 0.2);
-  border-color: var(--mint);
+  background: rgb(var(--accent-rgb) / 0.2);
+  border-color: var(--accent);
 }
 .switch input:checked + i::after {
   transform: translateX(20px);
-  background: var(--mint);
-  box-shadow: 0 0 10px var(--mint);
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
 }
 .switch input:focus-visible + i {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -894,4 +894,51 @@
   .coach p {
     font-size: 0.85rem;
   }
+}
+
+/* ============================================================
+   Identität „Röhrenradio“: warmes Bernstein-Glühen, Röhren-Scanlines,
+   Logo und Überschriften in Monospace (wie auf einem Funkgerät)
+   ============================================================ */
+body {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgb(255 140 40 / 0.11), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 110%, rgb(255 120 30 / 0.06), transparent 70%),
+    var(--bg);
+}
+.atmo-scan {
+  background: repeating-linear-gradient(to bottom, rgb(255 210 140 / 0.035) 0 1px, transparent 1px 3px);
+}
+.logo {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(2.9rem, 0.6rem + 9.4vw, 7.2rem);
+  letter-spacing: -0.07em;
+  margin-left: -0.02em;
+}
+.logo span {
+  color: var(--accent);
+  text-shadow: 0 0 2px rgb(var(--accent-rgb) / 0.9), 0 0 26px rgb(var(--accent-rgb) / 0.55);
+}
+.logo::after {
+  /* blinkender Cursor wie auf einem alten Terminal */
+  content: '_';
+  color: var(--accent);
+  animation: caret 1.1s steps(2, start) infinite;
+}
+@keyframes caret {
+  to {
+    visibility: hidden;
+  }
+}
+.page-title,
+.panel-title,
+.card-title,
+.game-title h1,
+.channel-head h2 {
+  font-family: var(--font-head);
+  letter-spacing: -0.04em;
+}
+.btn-primary {
+  box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / 0.6), 0 0 22px -4px rgb(var(--accent-rgb) / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.35);
 }

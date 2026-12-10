@@ -147,6 +147,10 @@ export function drawThumb(cv, p, mode, state = null, seed = 1) {
   const oy = Math.floor((size - cell * p.h) / 2);
   let r = seed >>> 0 || 1;
   const rnd = () => ((r = (r * 1103515245 + 12345) >>> 0) / 4294967296);
+  const cs = getComputedStyle(document.documentElement);
+  const accent = cs.getPropertyValue('--accent').trim() || '#ffb238';
+  const acc = cs.getPropertyValue('--accent-rgb').trim().split(/\s+/).join(',') || '255,178,56';
+  const info = cs.getPropertyValue('--info-rgb').trim().split(/\s+/).join(',') || '90,214,196';
   for (let y = 0; y < p.h; y++) {
     for (let x = 0; x < p.w; x++) {
       const i = y * p.w + x;
@@ -155,12 +159,12 @@ export function drawThumb(cv, p, mode, state = null, seed = 1) {
       else if (mode === 'progress') a = state && state[i] === 1 ? 0.75 : 0;
       if (mode !== 'solved' && !a) {
         // Rauschen für ungelöste Funksprüche
-        c.fillStyle = `rgba(61,255,181,${0.04 + rnd() * 0.1})`;
+        c.fillStyle = `rgba(${acc},${0.04 + rnd() * 0.1})`;
         c.fillRect(ox + x * cell, oy + y * cell, cell - 1, cell - 1);
         continue;
       }
       if (!a) continue;
-      c.fillStyle = mode === 'solved' ? '#3dffb5' : 'rgba(60,215,255,0.8)';
+      c.fillStyle = mode === 'solved' ? accent : `rgba(${info},0.8)`;
       c.fillRect(ox + x * cell, oy + y * cell, cell - (cell > 4 ? 1 : 0), cell - (cell > 4 ? 1 : 0));
     }
   }
