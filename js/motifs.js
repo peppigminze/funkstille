@@ -278,7 +278,7 @@ export const CHANNELS = [
   { id: 'k3', name: 'Kanal 3', title: 'Tiefenraum', size: 15 },
 ];
 
-/** Motiv-Objekte mit Raster (0/1) und Maßen */
+/** Motiv-Objekte mit Raster (0/1) und Abmessungen */
 export const MOTIFS = RAW.map((m) => {
   const h = m.art.length;
   const w = m.art[0].length;
