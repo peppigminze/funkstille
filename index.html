@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070A" />
+  <meta name="color-scheme" content="dark" />
+  <title>funkstille · Logikpuzzle</title>
+  <meta name="description" content="Nonogramm-Logikpuzzle im Browser: Entschlüssle verrauschte Funksprüche. 33 Motive, ein Tagesrätsel, endlose Glyphen und Tipps, die dir die Logik erklären." />
+  <meta property="og:title" content="funkstille · Logikpuzzle" />
+  <meta property="og:description" content="Entschlüssle verrauschte Funksprüche. Die Zahlen verraten, welche Pixel leuchten." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview.png" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" href="fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Icons (einmal definiert, überall per <use> verwendet) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 014.8.9c0 1.7-2.4 2.1-2.4 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10a6 6 0 010 12h-3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 9H10a6 6 0 000 12h3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0012 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-fill" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z" fill="currentColor"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 14 14"><path d="M12 2C7 2 3.6 4.6 3.2 9.6L2 11.5l1 .7 1.1-1.6C9.4 10.4 12 7 12 2z" fill="currentColor"/><path d="M4.6 9.6L9.5 4.7" stroke="#05070A" stroke-width=".9" stroke-linecap="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="atmo atmo-grid" aria-hidden="true"></div>
+  <div class="atmo atmo-scan" aria-hidden="true"></div>
+  <div class="atmo atmo-noise" aria-hidden="true"></div>
+
+  <noscript><p class="noscript">funkstille braucht JavaScript. Bitte aktiviere es, um zu spielen.</p></noscript>
+
+  <main id="app">
+    <!-- ======================= START ======================= -->
+    <section id="scr-home" class="screen" aria-labelledby="home-title">
+      <header class="topbar">
+        <a class="hub-link" href="https://peppigminze.com" aria-label="Zurück zu peppigminze.com"><svg class="leaf" aria-hidden="true"><use href="#i-leaf"/></svg>peppigminze.com</a>
+        <div class="topbar-actions">
+          <button class="icon-btn js-mute" type="button" aria-label="Ton aus"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+          <button class="icon-btn" type="button" data-open="help" aria-label="Anleitung"><svg aria-hidden="true"><use href="#i-help"/></svg></button>
+          <button class="icon-btn" type="button" data-open="settings" aria-label="Einstellungen"><svg aria-hidden="true"><use href="#i-sliders"/></svg></button>
+        </div>
+      </header>
+
+      <div class="hero">
+        <p class="label hero-kicker"><span class="pill"><span class="dot"></span>Empfang</span><span class="js-freq">7,85 MHz · Kanal offen</span></p>
+        <h1 id="home-title" class="logo">funk<span>stille</span></h1>
+        <p class="tagline">Entschlüssle verrauschte Funksprüche. Die Zahlen am Rand verraten, welche Pixel leuchten.</p>
+        <canvas class="scope" id="scope" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="home-grid">
+        <article class="card glass hud daily" id="daily-card">
+          <div class="card-head">
+            <span class="label">Tagesrätsel</span>
+            <span class="label js-daily-date"></span>
+          </div>
+          <div class="daily-body">
+            <canvas class="thumb js-daily-thumb" width="88" height="88" aria-hidden="true"></canvas>
+            <div>
+              <h2 class="card-title js-daily-name">Signal</h2>
+              <p class="muted js-daily-status">10×10 · für alle gleich</p>
+              <p class="label js-daily-streak"></p>
+            </div>
+          </div>
+          <button class="btn btn-primary js-daily-play" type="button"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg><span>Empfangen</span></button>
+        </article>
+
+        <div class="menu">
+          <button class="menu-item glass js-tutorial" type="button" hidden>
+            <span class="menu-k">01</span>
+            <span class="menu-t"><strong>Erste Schritte</strong><small>Interaktives Tutorial, ca. 2 Minuten</small></span>
+            <span class="menu-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="menu-item glass" type="button" data-go="archive">
+            <span class="menu-k js-k-archive">02</span>
+            <span class="menu-t"><strong>Funkarchiv</strong><small class="js-archive-count">33 handgezeichnete Motive</small></span>
+            <span class="menu-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="menu-item glass" type="button" data-go="endless">
+            <span class="menu-k js-k-endless">03</span>
+            <span class="menu-t"><strong>Rauschen</strong><small class="js-endless-count">Endlos neue Glyphen in drei Grössen</small></span>
+            <span class="menu-arrow" aria-hidden="true">→</span>
+          </button>
+          <div class="signal">
+            <span class="label">Signalstärke</span>
+            <div class="signal-bar" aria-hidden="true"><span class="js-signal-fill"></span></div>
+            <span class="label js-signal-text">0 / 99 ★</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="foot label">Fortschritt bleibt nur in diesem Browser gespeichert · <button type="button" class="linkish" data-open="help">So wird gespielt</button></footer>
+    </section>
+
+    <!-- ======================= ARCHIV ======================= -->
+    <section id="scr-archive" class="screen" aria-labelledby="archive-title" hidden>
+      <header class="topbar">
+        <button class="icon-btn" type="button" data-back aria-label="Zurück"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h1 id="archive-title" class="page-title">Funkarchiv</h1>
+        <button class="icon-btn js-mute" type="button" aria-label="Ton aus"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+      </header>
+      <p class="lead">Jeder Funkspruch verbirgt ein Motiv. Sterne gibt es fürs Lösen, für eine Lösung ohne Tipp und Fehler und fürs Unterbieten der Zielzeit.</p>
+      <div id="archive-list"></div>
+    </section>
+
+    <!-- ======================= RAUSCHEN (ENDLOS) ======================= -->
+    <section id="scr-endless" class="screen" aria-labelledby="endless-title" hidden>
+      <header class="topbar">
+        <button class="icon-btn" type="button" data-back aria-label="Zurück"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+        <h1 id="endless-title" class="page-title">Rauschen</h1>
+        <button class="icon-btn js-mute" type="button" aria-label="Ton aus"><svg aria-hidden="true"><use href="#i-sound"/></svg></button>
+      </header>
+      <p class="lead">Aus dem Rauschen tauchen spiegelsymmetrische Glyphen auf, jede neu erzeugt. Ein Solver prüft vorher, dass sie ohne Raten eindeutig lösbar sind.</p>
+      <div class="size-grid" id="endless-list"></div>
+    </section>
+
+    <!-- ======================= SPIEL ======================= -->
+    <section id="scr-game" class="screen screen-game" aria-labelledby="game-title" hidden>
+      <header class="topbar game-top">
+        <button class="icon-btn" type="button" data-back aria-label="Zurück zum Menü"><svg aria-hidden="true"><use href="#i-back"/></svg></button>
+        <div class="game-title">
+          <h1 id="game-title" class="js-game-title">Funkspruch</h1>
+          <p class="label js-game-sub"></p>
+        </div>
+        <div class="game-meta">
+          <span class="timer mono js-timer" aria-label="Zeit">00:00</span>
+          <button class="icon-btn js-pause" type="button" aria-label="Pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+        </div>
+      </header>
+
+      <div class="coach glass hud" id="coach" hidden>
+        <div class="coach-head"><span class="label js-coach-step">Schritt 1 / 7</span><button type="button" class="linkish js-coach-skip">Tutorial überspringen</button></div>
+        <p class="js-coach-text"></p>
+      </div>
+
+      <div class="board-wrap">
+        <canvas id="board" tabindex="0" aria-label="Spielfeld. Pfeiltasten bewegen den Cursor, Leertaste füllt, X markiert leer."></canvas>
+      </div>
+
+      <div class="toolbar" role="toolbar" aria-label="Werkzeuge">
+        <div class="seg" role="group" aria-label="Werkzeug wählen">
+          <button type="button" class="seg-btn js-tool" data-tool="fill" aria-pressed="true" title="Füllen (T wechselt)"><svg aria-hidden="true"><use href="#i-fill"/></svg><span>Füllen</span></button>
+          <button type="button" class="seg-btn js-tool" data-tool="cross" aria-pressed="false" title="Leer markieren (T wechselt)"><svg aria-hidden="true"><use href="#i-cross"/></svg><span>Leer</span></button>
+        </div>
+        <button class="icon-btn tb js-undo" type="button" aria-label="Rückgängig (Z)" title="Rückgängig (Z)"><svg aria-hidden="true"><use href="#i-undo"/></svg></button>
+        <button class="icon-btn tb js-redo" type="button" aria-label="Wiederholen (Y)" title="Wiederholen (Y)"><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+        <button class="icon-btn tb js-hint" type="button" aria-label="Tipp (H)" title="Tipp (H)"><svg aria-hidden="true"><use href="#i-bulb"/></svg><span class="badge js-hint-count" hidden>0</span></button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================= OVERLAYS ======================= -->
+  <div class="overlay" id="ov-pause" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+    <div class="panel glass hud">
+      <p class="label">Empfang unterbrochen</p>
+      <h2 id="pause-title" class="panel-title">Pause</h2>
+      <dl class="facts">
+        <div><dt>Zeit</dt><dd class="mono js-p-time">00:00</dd></div>
+        <div><dt>Tipps</dt><dd class="mono js-p-hints">0</dd></div>
+        <div><dt>Fortschritt</dt><dd class="mono js-p-prog">0 %</dd></div>
+      </dl>
+      <div class="panel-actions">
+        <button class="btn btn-primary" type="button" data-autofocus data-act="resume"><svg width="16" height="16" aria-hidden="true"><use href="#i-play"/></svg>Weiter</button>
+        <button class="btn btn-ghost" type="button" data-act="restart"><svg width="16" height="16" aria-hidden="true"><use href="#i-restart"/></svg>Neu beginnen</button>
+        <button class="btn btn-ghost" type="button" data-act="help">Anleitung</button>
+        <button class="btn btn-ghost" type="button" data-act="menu">Zum Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-win" hidden role="dialog" aria-modal="true" aria-labelledby="win-title" data-dismiss="false">
+    <div class="panel glass hud win">
+      <p class="label win-kicker">Funkspruch entschlüsselt</p>
+      <h2 id="win-title" class="panel-title js-w-name">Motiv</h2>
+      <canvas class="win-art js-w-art" aria-hidden="true"></canvas>
+      <div class="stars js-w-stars" aria-label="Sterne"></div>
+      <dl class="facts">
+        <div><dt>Zeit</dt><dd class="mono js-w-time">00:00</dd></div>
+        <div><dt>Bestzeit</dt><dd class="mono js-w-best">00:00</dd></div>
+        <div><dt class="js-w-extra-k">Zielzeit</dt><dd class="mono js-w-extra">00:00</dd></div>
+      </dl>
+      <p class="win-note js-w-note"></p>
+      <div class="panel-actions">
+        <button class="btn btn-primary" type="button" data-autofocus data-act="next">Weiter</button>
+        <button class="btn btn-ghost js-w-share" type="button" data-act="share" hidden><svg width="16" height="16" aria-hidden="true"><use href="#i-copy"/></svg>Ergebnis kopieren</button>
+        <button class="btn btn-ghost" type="button" data-act="menu">Zum Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-help" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="panel glass hud wide">
+      <button class="icon-btn panel-close" type="button" data-close aria-label="Schliessen"><svg aria-hidden="true"><use href="#i-cross"/></svg></button>
+      <p class="label">Anleitung</p>
+      <h2 id="help-title" class="panel-title">So entschlüsselst du einen Funkspruch</h2>
+      <div class="help">
+        <section>
+          <h3>Die Regel</h3>
+          <p>Jede Zahl am Rand steht für einen <strong>Block</strong> aus so vielen gefüllten Feldern ohne Lücke. Die Reihenfolge der Zahlen entspricht der Reihenfolge der Blöcke. Zwischen zwei Blöcken ist immer mindestens ein leeres Feld. <span class="mono">3 1</span> heisst also: drei gefüllte Felder, Lücke, ein gefülltes Feld.</p>
+          <div class="help-demo" aria-hidden="true"><span class="hd-clue mono">3 1</span><span class="hd-row"><i class="on"></i><i class="on"></i><i class="on"></i><i class="x"></i><i class="on"></i><i class="x"></i><i class="x"></i></span></div>
+          <p>Kreuze (leere Felder) zählen für die Lösung nicht, helfen dir aber beim Denken. Jedes Rätsel ist <strong>ohne Raten</strong> lösbar.</p>
+        </section>
+        <section>
+          <h3>Steuerung</h3>
+          <ul class="keys">
+            <li><span>Tippen / Klicken</span><span>Feld füllen (oder mit „Leer“ ankreuzen)</span></li>
+            <li><span>Ziehen</span><span>ganze Linie auf einmal (nur gerade)</span></li>
+            <li><span>Rechtsklick</span><span>ankreuzen</span></li>
+            <li><span class="mono">Pfeile · Leertaste · X</span><span>Cursor bewegen · füllen · ankreuzen</span></li>
+            <li><span class="mono">Z · Y · H · T · P</span><span>Rückgängig · Wiederholen · Tipp · Werkzeug · Pause</span></li>
+          </ul>
+        </section>
+        <section>
+          <h3>Tipps &amp; Sterne</h3>
+          <p>Der Tipp sucht zuerst nach Fehlern. Ist alles richtig, zeigt er dir eine Zeile oder Spalte, aus der jetzt logisch etwas folgt, und markiert die sicheren Felder. Fertige Linien werden grau und auf Wunsch automatisch durchgestrichen.</p>
+          <p class="stars-legend"><span><svg aria-hidden="true"><use href="#i-star"/></svg> gelöst</span><span><svg aria-hidden="true"><use href="#i-star"/></svg> ohne Tipp und Fehler</span><span><svg aria-hidden="true"><use href="#i-star"/></svg> unter der Zielzeit</span></p>
+          <p class="muted">Zielzeiten: 5×5 in 1:30, 10×10 in 6:00, 15×15 in 15:00.</p>
+        </section>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-primary" type="button" data-close data-autofocus>Verstanden</button>
+        <button class="btn btn-ghost js-help-tutorial" type="button">Tutorial spielen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-settings" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="panel glass hud">
+      <button class="icon-btn panel-close" type="button" data-close aria-label="Schliessen"><svg aria-hidden="true"><use href="#i-cross"/></svg></button>
+      <p class="label">Einstellungen</p>
+      <h2 id="settings-title" class="panel-title">Empfänger</h2>
+      <div class="settings">
+        <label class="switch"><span><strong>Ton</strong><small>Klicks, Melodien und Funk-Rauschen</small></span><input type="checkbox" data-setting="sound" /><i aria-hidden="true"></i></label>
+        <label class="switch"><span><strong>Fertige Linien durchstreichen</strong><small>Sobald eine Zeile stimmt, werden die übrigen Felder angekreuzt</small></span><input type="checkbox" data-setting="autoCross" /><i aria-hidden="true"></i></label>
+        <label class="switch"><span><strong>Einsteigerhilfe</strong><small>Falsche Felder sofort zeigen und korrigieren (zählt als Fehler)</small></span><input type="checkbox" data-setting="assist" /><i aria-hidden="true"></i></label>
+      </div>
+      <div class="panel-actions">
+        <button class="btn btn-ghost js-set-tutorial" type="button">Tutorial erneut spielen</button>
+        <button class="btn btn-danger js-reset" type="button">Fortschritt löschen</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toasts" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
