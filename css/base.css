@@ -279,6 +279,13 @@ a {
   width: 20px;
   height: 20px;
 }
+/* Auf Touch-Geräten 44 px wie in der gemeinsamen peppigminze-Leiste (pm-kit.js) */
+@media (pointer: coarse) {
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
 
 /* Kleiner Rück-Link zur Hub-Seite */
 .hub-link {
@@ -299,6 +306,11 @@ a {
 .hub-link .leaf {
   width: 14px;
   height: 14px;
+}
+/* Rück-Link unten im Anleitungs-Fenster – wie in allen peppigminze-Spielen */
+.panel-foot {
+  display: flex;
+  margin-top: 14px;
 }
 
 /* Status-Punkt wie auf der Hub-Seite */
