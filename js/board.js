@@ -13,7 +13,7 @@ function readTheme() {
     danger: v('--danger', '#ff5f57'),
     text: v('--text', '#f6e9d3'),
     muted: v('--text-muted', '#b6a083'),
-    faint: v('--text-faint', '#7a6750'),
+    faint: v('--text-faint', '#9b8467'),
     surface: v('--surface-rgb', '28 20 12'),
   };
 }
